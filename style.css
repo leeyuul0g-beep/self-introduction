@@ -31,7 +31,7 @@ a:hover { color: var(--coral-deep); }
 /* 키보드 포커스 표시 (접근성) */
 :focus-visible { outline: 2px solid var(--mint-deep); outline-offset: 2px; border-radius: 4px; }
 
-/* 네비게이션 (Bootstrap Navbar 커스터마이즈) */
+/* 네비게이션 */
 .navbar.glass {
   background: rgba(252, 249, 234, .85);
   backdrop-filter: blur(10px);
@@ -62,7 +62,7 @@ a:hover { color: var(--coral-deep); }
   overflow: hidden;
 }
 
-/* 카드 왼쪽 - 프로필 영역 (header) */
+/* 카드 왼쪽 - 프로필 */
 .resume-side {
   flex: 0 0 300px;
   padding: 2.4rem 1.8rem;
@@ -82,7 +82,7 @@ a:hover { color: var(--coral-deep); }
 .side-name { font-size: 1.55rem; margin-bottom: .15rem; }
 .side-role { color: var(--ink-soft); font-size: .88rem; margin-bottom: 1.2rem; }
 
-/* 관심사 태그 (Bootstrap Badge 커스터마이즈) */
+/* 관심사 태그 */
 .side-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-bottom: 1.2rem; }
 .side-tags .badge {
   background: var(--mint);
@@ -111,7 +111,7 @@ a:hover { color: var(--coral-deep); }
 .side-pet:hover img { transform: scale(1.03); }
 .side-pet figcaption { font-size: .78rem; color: var(--ink-soft); }
 
-/* 카드 오른쪽 - 정보 영역 (main) */
+/* 카드 오른쪽 - 정보 */
 .resume-main { flex: 1; padding: 2.4rem 2rem; min-width: 0; }
 .block-title {
   font-size: 1rem;
@@ -172,7 +172,6 @@ a:hover { color: var(--coral-deep); }
 .quote-card .quote-mark { font-size: 1.2rem; line-height: 1; color: var(--coral-deep); opacity: .85; }
 .quote-card p { font-weight: 700; font-size: clamp(.9rem, 1.9vw, 1.05rem); margin: 0; }
 
-/* 푸터 */
 .site-footer {
   text-align: center;
   padding: 2.6rem 1rem 2.2rem;
@@ -221,7 +220,7 @@ a:hover { color: var(--coral-deep); }
 .contact-btn:hover { border-color: var(--mint-deep); color: var(--mint-deep); transform: translateY(-2px); }
 .contact-btn i { color: var(--mint-deep); }
 
-/* FAQ 아코디언 (Bootstrap Accordion 커스터마이즈) */
+/* Q&A 아코디언 */
 .accordion {
   --bs-accordion-bg: transparent;
   --bs-accordion-color: var(--ink);
@@ -241,7 +240,7 @@ a:hover { color: var(--coral-deep); }
 .accordion-button::after { opacity: .45; }
 .accordion-body { font-size: .85rem; color: var(--ink-soft); line-height: 1.6; padding-bottom: .8rem; }
 
-/* 다크 모드 - 색상만 교체 (html[data-theme="dark"]) */
+/* 다크 모드 - 색상만 교체 */
 [data-theme="dark"] {
   --bg:         #24211E;
   --surface:    #302D2A;
