@@ -1,0 +1,278 @@
+/* 자기소개 페이지 스타일 */
+
+:root {
+  /* 색상 팔레트 */
+  --bg:         #FCF9EA;
+  --surface:    #FFFFFF;
+  --mint:       #BADFDB;
+  --mint-deep:  #6FB0A8;
+  --coral:      #FFA4A4;
+  --coral-deep: #F28B8B;
+  --ink:        #4A4642;
+  --ink-soft:   #77706A;
+  --line:       #ECE7D6;
+
+  --shadow-sm: 0 2px 12px rgba(150, 140, 110, .08);
+  --shadow-md: 0 10px 28px rgba(150, 140, 110, .12);
+  --radius:    18px;
+}
+
+/* 기본 */
+body {
+  font-family: 'Noto Sans KR', -apple-system, "Apple SD Gothic Neo", "맑은 고딕", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.75;
+}
+h1, h2, h3 { font-weight: 700; margin: 0; }
+a { color: var(--mint-deep); text-decoration: none; }
+a:hover { color: var(--coral-deep); }
+
+/* 키보드 포커스 표시 (접근성) */
+:focus-visible { outline: 2px solid var(--mint-deep); outline-offset: 2px; border-radius: 4px; }
+
+/* 네비게이션 (Bootstrap Navbar 커스터마이즈) */
+.navbar.glass {
+  background: rgba(252, 249, 234, .85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar.glass .nav-link {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: .95rem;
+  padding: .35rem .8rem !important;
+  border-radius: 8px;
+  transition: color .2s ease;
+}
+.navbar.glass .nav-link:hover,
+.navbar.glass .nav-link.active { color: var(--coral-deep); }
+
+/* 이력서 카드 */
+.resume {
+  max-width: 1060px;
+  min-height: 790px;          /* 자기소개·각오 두 페이지의 카드 높이를 동일하게 맞춤 */
+  margin: 100px auto 48px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  overflow: hidden;
+}
+
+/* 카드 왼쪽 - 프로필 영역 (header) */
+.resume-side {
+  flex: 0 0 300px;
+  padding: 2.4rem 1.8rem;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.side-label { color: var(--ink-soft); font-weight: 700; letter-spacing: 3px; font-size: .82rem; margin-bottom: 1.5rem; }
+.side-photo {
+  width: 150px; height: 150px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  padding: 5px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-sm);
+}
+.side-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 50%; display: block; }
+.side-name { font-size: 1.55rem; margin-bottom: .15rem; }
+.side-role { color: var(--ink-soft); font-size: .88rem; margin-bottom: 1.2rem; }
+
+/* 관심사 태그 (Bootstrap Badge 커스터마이즈) */
+.side-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-bottom: 1.2rem; }
+.side-tags .badge {
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 500;
+  font-size: .74rem;
+  padding: .42em .8em;
+  transition: transform .2s ease;
+}
+.side-tags .badge:hover { transform: translateY(-2px); }
+
+.side-note { color: var(--ink-soft); font-size: .82rem; line-height: 1.65; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+
+/* 반려견 사진 */
+.side-pet { margin: 1.1rem 0 0; }
+.side-pet img {
+  width: 100%; max-width: 175px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto .4rem;
+  transition: transform .3s ease;
+}
+.side-pet:hover img { transform: scale(1.03); }
+.side-pet figcaption { font-size: .78rem; color: var(--ink-soft); }
+
+/* 카드 오른쪽 - 정보 영역 (main) */
+.resume-main { flex: 1; padding: 2.4rem 2rem; min-width: 0; }
+.block-title {
+  font-size: 1rem;
+  letter-spacing: .5px;
+  margin-bottom: 1rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--line);
+}
+.block p { font-size: .9rem; line-height: 1.7; color: var(--ink); margin: 0; }
+
+/* 기본 정보 (라벨 - 값) */
+.kv { display: flex; gap: .8rem; padding: .38rem 0; font-size: .9rem; }
+.kv .k { flex: 0 0 82px; color: var(--ink-soft); }
+.kv .v { color: var(--ink); font-weight: 500; }
+
+/* 장점 (원형 그래프) */
+.stat-row { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: space-between; }
+.stat { text-align: center; flex: 1; min-width: 56px; }
+.circle {
+  position: relative;
+  width: 62px; height: 62px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--mint-deep) calc(var(--p, 0) * 3.6deg), var(--line) 0);
+  display: grid; place-items: center;
+  transition: transform .2s ease;
+}
+.circle::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); }
+.circle span { position: relative; z-index: 1; font-weight: 700; font-size: .8rem; color: var(--ink); }
+.stat:hover .circle { transform: scale(1.08); }
+.stat-label { margin-top: .5rem; font-size: .78rem; color: var(--ink-soft); }
+
+/* 경력 · 활동 (2단 목록) */
+.hist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.6rem; }
+.hist-t { font-weight: 700; font-size: .9rem; margin-bottom: .25rem; position: relative; padding-left: .95rem; transition: color .2s ease; }
+.hist-t::before { content: ""; position: absolute; left: 0; top: .38rem; width: 7px; height: 7px; border-radius: 2px; background: var(--coral); }
+.hist-grid > div:hover .hist-t { color: var(--coral-deep); }
+.hist-d { font-size: .83rem; color: var(--ink-soft); line-height: 1.6; padding-left: .95rem; }
+
+/* 각오 페이지 - 약속 / 습관 목록 */
+.list-clean { list-style: none; padding: 0; margin: 0; }
+.list-clean li { display: flex; align-items: flex-start; gap: .7rem; padding: .55rem 0; }
+.list-clean li .ic { flex: 0 0 auto; font-size: 1.1rem; margin-top: .2rem; }
+.list-check li .ic { color: var(--mint-deep); }
+.list-cross li .ic { color: var(--coral-deep); }
+
+/* 좌우명 배너 */
+.quote-card {
+  background: var(--mint);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: .8rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+.quote-card .quote-mark { font-size: 1.2rem; line-height: 1; color: var(--coral-deep); opacity: .85; }
+.quote-card p { font-weight: 700; font-size: clamp(.9rem, 1.9vw, 1.05rem); margin: 0; }
+
+/* 푸터 */
+.site-footer {
+  text-align: center;
+  padding: 2.6rem 1rem 2.2rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+/* 네비 - 테마 버튼 위치 기준 */
+.navbar .container { position: relative; }
+
+/* 테마 전환 버튼 */
+.theme-btn {
+  position: absolute;
+  right: .3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+.theme-btn:hover { color: var(--coral-deep); background: rgba(150, 140, 110, .12); }
+
+/* Contact 버튼 */
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem 1rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.contact-btn:hover { border-color: var(--mint-deep); color: var(--mint-deep); transform: translateY(-2px); }
+.contact-btn i { color: var(--mint-deep); }
+
+/* FAQ 아코디언 (Bootstrap Accordion 커스터마이즈) */
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: var(--ink);
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-btn-color: var(--ink);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: var(--coral-deep);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-padding-y: .7rem;
+  --bs-accordion-btn-padding-x: .8rem;
+  --bs-accordion-btn-icon-width: .8rem;
+  --bs-accordion-body-padding-x: .8rem;
+  --bs-accordion-body-padding-y: .2rem;
+}
+.accordion-button { font-size: .85rem; font-weight: 500; }
+.accordion-button::after { opacity: .45; }
+.accordion-body { font-size: .85rem; color: var(--ink-soft); line-height: 1.6; padding-bottom: .8rem; }
+
+/* 다크 모드 - 색상만 교체 (html[data-theme="dark"]) */
+[data-theme="dark"] {
+  --bg:         #24211E;
+  --surface:    #302D2A;
+  --ink:        #ECE6DC;
+  --ink-soft:   #A79E92;
+  --line:       #45403A;
+  --mint:       #7FB8B0;
+  --mint-deep:  #9BD3CB;
+  --coral:      #F0A6A6;
+  --coral-deep: #F6BABA;
+  --shadow-sm:  0 2px 12px rgba(0, 0, 0, .3);
+  --shadow-md:  0 10px 28px rgba(0, 0, 0, .4);
+}
+[data-theme="dark"] .navbar.glass { background: rgba(36, 33, 30, .85); }
+[data-theme="dark"] .side-tags .badge { color: #2b2825; }
+[data-theme="dark"] .quote-card { background: #3E5B56; }  /* 어두운 청록 + 밝은 글자로 대비 확보 */
+[data-theme="dark"] .accordion-button::after { filter: invert(1); }
+
+/* 태블릿 이하: 카드를 세로로 정렬 */
+@media (max-width: 991.98px) {
+  .resume { flex-direction: column; margin-top: 84px; }
+  .resume-side { flex-basis: auto; border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+/* 모바일: 여백 축소 · 경력 1단 */
+@media (max-width: 767.98px) {
+  .resume-main { padding: 1.8rem 1.4rem; }
+  .hist-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* 모션 최소화를 선호하는 사용자 대응 */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
